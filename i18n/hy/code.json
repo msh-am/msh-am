@@ -325,5 +325,185 @@
   "theme.tags.tagsPageTitle": {
     "message": "Tags",
     "description": "The title of the tag list page"
+  },
+  "dashboard.time.secondsAgo": {
+    "message": "{count} վ առաջ"
+  },
+  "dashboard.time.minutesAgo": {
+    "message": "{count} ր առաջ"
+  },
+  "dashboard.time.hoursAgo": {
+    "message": "{count} ժ առաջ"
+  },
+  "dashboard.time.daysAgo": {
+    "message": "{count} օր առաջ"
+  },
+  "dashboard.banner.live": {
+    "message": "ՑԱՆՑԸ ԱԿՏԻՎ Է"
+  },
+  "dashboard.banner.onlineNodes": {
+    "message": "Առցանց հանգույցներ"
+  },
+  "dashboard.banner.routers": {
+    "message": "Ռոութերներ"
+  },
+  "dashboard.banner.channelUtil": {
+    "message": "Ալիքի բեռնվածություն"
+  },
+  "dashboard.banner.avgBattery": {
+    "message": "Միջին լիցք"
+  },
+  "dashboard.banner.lastRx": {
+    "message": "Վերջին փաթեթը {time}"
+  },
+  "dashboard.banner.refreshTitle": {
+    "message": "Թարմացնել տվյալները"
+  },
+  "dashboard.banner.viewDashboard": {
+    "message": "Բացել վահանակը"
+  },
+  "dashboard.hero.subtitle": {
+    "message": "Հայաստանի Meshtastic ցանցի մոնիթորինգ"
+  },
+  "dashboard.hero.statusLive": {
+    "message": "MQTT/API"
+  },
+  "dashboard.hero.statusFeed": {
+    "message": "ՀԱՄԱՅՆՔԻ ՀՈՍՔ"
+  },
+  "dashboard.hero.title": {
+    "message": "Meshtastic Armenia վահանակ"
+  },
+  "dashboard.hero.description": {
+    "message": "Իրական ժամանակի տելեմետրիա, ակտիվ հանգույցների ցանկ և կրկնիչների մոնիթորինգ Հայաստանում"
+  },
+  "dashboard.hero.refresh": {
+    "message": "Թարմացնել"
+  },
+  "dashboard.stats.activeNodes": {
+    "message": "ԱԿՏԻՎ ՀԱՆԳՈՒՅՑՆԵՐ"
+  },
+  "dashboard.stats.totalSuffix": {
+    "message": "/ {total} ընդամենը"
+  },
+  "dashboard.stats.heard24h": {
+    "message": "Լսվել է վերջին 24 ժամում"
+  },
+  "dashboard.stats.routers": {
+    "message": "ՌՈՈՒԹԵՐՆԵՐ"
+  },
+  "dashboard.stats.routersRegions": {
+    "message": "Արագած, Սևան, Դիլիջան, Երևան"
+  },
+  "dashboard.stats.spectrumLoad": {
+    "message": "ՍՊԵԿՏՐԻ ԲԵՌՆՎԱԾՈՒԹՅՈՒՆ"
+  },
+  "dashboard.stats.avgBattery": {
+    "message": "ՄԻՋԻՆ ԼԻՑՔ"
+  },
+  "dashboard.stats.batteryHealthy": {
+    "message": "Լիցքավորման նորմալ մակարդակ"
+  },
+  "dashboard.directory.title": {
+    "message": "Ակտիվ հանգույցների ցանկ"
+  },
+  "dashboard.directory.updatedAt": {
+    "message": "Թարմացվել է {time}"
+  },
+  "dashboard.directory.searchPlaceholder": {
+    "message": "Որոնել անունով, ID-ով, տարածաշրջանով կամ սարքով"
+  },
+  "dashboard.directory.filterAll": {
+    "message": "Բոլորը ({count})"
+  },
+  "dashboard.directory.filterOnline": {
+    "message": "Առցանց ({count})"
+  },
+  "dashboard.directory.filterRouters": {
+    "message": "Ռոութերներ ({count})"
+  },
+  "dashboard.directory.filterClients": {
+    "message": "Հաճախորդներ ({count})"
+  },
+  "dashboard.directory.sortLastSeen": {
+    "message": "Վերջին ակտիվությամբ"
+  },
+  "dashboard.directory.sortSnr": {
+    "message": "Լավագույն ազդանշան (SNR)"
+  },
+  "dashboard.directory.sortBattery": {
+    "message": "Առավելագույն լիցք"
+  },
+  "dashboard.directory.sortName": {
+    "message": "Անունով"
+  },
+  "dashboard.directory.emptyTitle": {
+    "message": "Հանգույցներ դեռ չեն հայտնաբերվել"
+  },
+  "dashboard.directory.emptyDesc": {
+    "message": "Միացրեք ձեր Meshtastic սարքը {broker} սերվերին ({topic}) կամ ուղարկեք RF փաթեթ առաջին հանգույցը գրանցելու համար"
+  },
+  "dashboard.directory.noMatchTitle": {
+    "message": "Ֆիլտրին համապատասխանող հանգույցներ չկան"
+  },
+  "dashboard.directory.noMatchDesc": {
+    "message": "Մաքրեք որոնումը կամ ընտրեք Բոլորը"
+  },
+  "dashboard.node.onlineTitle": {
+    "message": "Առցանց (լսվել է < 24ժ)"
+  },
+  "dashboard.node.offlineTitle": {
+    "message": "Անցանց"
+  },
+  "dashboard.node.batteryTitle": {
+    "message": "Մարտկոցի մակարդակ"
+  },
+  "dashboard.node.battery": {
+    "message": "Մարտկոց"
+  },
+  "dashboard.node.signalTitle": {
+    "message": "Ազդանշան/աղմուկ և RSSI"
+  },
+  "dashboard.node.signal": {
+    "message": "Ազդանշան"
+  },
+  "dashboard.node.hopsTitle": {
+    "message": "Անցումների քանակ (0 ուղիղ)"
+  },
+  "dashboard.node.hops": {
+    "message": "Անցումներ"
+  },
+  "dashboard.node.hopsDirect": {
+    "message": "Ուղիղ (0)"
+  },
+  "dashboard.node.hopsCount": {
+    "message": "{count} անցում"
+  },
+  "dashboard.node.hardwareTitle": {
+    "message": "Սարքի մոդել"
+  },
+  "dashboard.node.hardware": {
+    "message": "Սարք"
+  },
+  "dashboard.node.seen": {
+    "message": "Տեսնվել է {time}"
+  },
+  "dashboard.node.gpsFixed": {
+    "message": "GPS"
+  },
+  "dashboard.map.title": {
+    "message": "Հանգույցների քարտեզ"
+  },
+  "dashboard.map.nodesOnMap": {
+    "message": "{count} հանգույց քարտեզի վրա"
+  },
+  "dashboard.map.nodesAtPoint": {
+    "message": "{count} հանգույց այս կետում"
+  },
+  "dashboard.map.online": {
+    "message": "Առցանց"
+  },
+  "dashboard.map.offline": {
+    "message": "Անցանց"
   }
 }

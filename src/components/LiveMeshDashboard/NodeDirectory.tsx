@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import Translate, { translate } from '@docusaurus/Translate';
 import { 
   Search, 
   Radio, 
@@ -54,12 +55,18 @@ export default function NodeDirectory({ nodes, onSelectNode }: NodeDirectoryProp
 
   const getRelativeTime = (timestamp: number) => {
     const diffSec = Math.max(0, Math.floor((Date.now() - timestamp) / 1000));
-    if (diffSec < 60) return `${diffSec}s ago`;
+    if (diffSec < 60) {
+      return translate({ id: 'dashboard.time.secondsAgo', message: '{count}s ago' }, { count: diffSec });
+    }
     const diffMin = Math.floor(diffSec / 60);
-    if (diffMin < 60) return `${diffMin}m ago`;
+    if (diffMin < 60) {
+      return translate({ id: 'dashboard.time.minutesAgo', message: '{count}m ago' }, { count: diffMin });
+    }
     const diffHours = Math.floor(diffMin / 60);
-    if (diffHours < 24) return `${diffHours}h ago`;
-    return `${Math.floor(diffHours / 24)}d ago`;
+    if (diffHours < 24) {
+      return translate({ id: 'dashboard.time.hoursAgo', message: '{count}h ago' }, { count: diffHours });
+    }
+    return translate({ id: 'dashboard.time.daysAgo', message: '{count}d ago' }, { count: Math.floor(diffHours / 24) });
   };
 
   const getBatteryColor = (level?: number | null) => {
@@ -95,7 +102,10 @@ export default function NodeDirectory({ nodes, onSelectNode }: NodeDirectoryProp
           <Search size={18} className={styles.searchIcon} />
           <input
             type="text"
-            placeholder="Search nodes by name, ID (!xxxx), region or hardware..."
+            placeholder={translate({
+              id: 'dashboard.directory.searchPlaceholder',
+              message: 'Search nodes by name, ID (!xxxx), region or hardware',
+            })}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className={styles.searchInput}
@@ -118,28 +128,36 @@ export default function NodeDirectory({ nodes, onSelectNode }: NodeDirectoryProp
               className={`${styles.filterPill} ${roleFilter === 'ALL' ? styles.filterPillActive : ''}`}
               onClick={() => setRoleFilter('ALL')}
             >
-              All ({nodes.length})
+              <Translate id="dashboard.directory.filterAll" values={{ count: nodes.length }}>
+                {'All ({count})'}
+              </Translate>
             </button>
             <button
               type="button"
               className={`${styles.filterPill} ${roleFilter === 'ONLINE' ? styles.filterPillActive : ''}`}
               onClick={() => setRoleFilter('ONLINE')}
             >
-              🟢 Online ({nodes.filter((n) => n.isOnline).length})
+              <Translate id="dashboard.directory.filterOnline" values={{ count: nodes.filter((n) => n.isOnline).length }}>
+                {'Online ({count})'}
+              </Translate>
             </button>
             <button
               type="button"
               className={`${styles.filterPill} ${roleFilter === 'ROUTER' ? styles.filterPillActive : ''}`}
               onClick={() => setRoleFilter('ROUTER')}
             >
-              🏔️ Routers ({nodes.filter((n) => n.role === 'ROUTER').length})
+              <Translate id="dashboard.directory.filterRouters" values={{ count: nodes.filter((n) => n.role === 'ROUTER').length }}>
+                {'Routers ({count})'}
+              </Translate>
             </button>
             <button
               type="button"
               className={`${styles.filterPill} ${roleFilter === 'CLIENT' ? styles.filterPillActive : ''}`}
               onClick={() => setRoleFilter('CLIENT')}
             >
-              📱 Clients ({nodes.filter((n) => n.role !== 'ROUTER').length})
+              <Translate id="dashboard.directory.filterClients" values={{ count: nodes.filter((n) => n.role !== 'ROUTER').length }}>
+                {'Clients ({count})'}
+              </Translate>
             </button>
           </div>
 
@@ -149,10 +167,18 @@ export default function NodeDirectory({ nodes, onSelectNode }: NodeDirectoryProp
               onChange={(e) => setSortBy(e.target.value as any)}
               className={styles.sortSelect}
             >
-              <option value="lastHeard">Sort: Last Seen</option>
-              <option value="snr">Sort: Best Signal (SNR)</option>
-              <option value="battery">Sort: Highest Battery</option>
-              <option value="name">Sort: Name (A-Z)</option>
+              <option value="lastHeard">
+                {translate({ id: 'dashboard.directory.sortLastSeen', message: 'Sort: Last Seen' })}
+              </option>
+              <option value="snr">
+                {translate({ id: 'dashboard.directory.sortSnr', message: 'Sort: Best Signal (SNR)' })}
+              </option>
+              <option value="battery">
+                {translate({ id: 'dashboard.directory.sortBattery', message: 'Sort: Highest Battery' })}
+              </option>
+              <option value="name">
+                {translate({ id: 'dashboard.directory.sortName', message: 'Sort: Name (A-Z)' })}
+              </option>
             </select>
           </div>
         </div>
@@ -164,15 +190,31 @@ export default function NodeDirectory({ nodes, onSelectNode }: NodeDirectoryProp
           <WifiOff size={40} className={styles.emptyIcon} />
           {nodes.length === 0 ? (
             <>
-              <h3>No nodes discovered yet</h3>
+              <h3>
+                <Translate id="dashboard.directory.emptyTitle">No nodes discovered yet</Translate>
+              </h3>
               <p>
-                Connect your Meshtastic device to <strong>mqtt.msh.am</strong> (topic: <code>msh/AM</code>) or transmit RF packets to register the first node on the Armenian mesh.
+                <Translate
+                  id="dashboard.directory.emptyDesc"
+                  values={{
+                    broker: <strong>mqtt.msh.am</strong>,
+                    topic: <code>msh/AM</code>,
+                  }}
+                >
+                  {'Connect your Meshtastic device to {broker} (topic: {topic}) or transmit RF packets to register the first node on the Armenian mesh'}
+                </Translate>
               </p>
             </>
           ) : (
             <>
-              <h3>No nodes match your filter</h3>
-              <p>Try clearing your search query or switching to "All" nodes.</p>
+              <h3>
+                <Translate id="dashboard.directory.noMatchTitle">No nodes match your filter</Translate>
+              </h3>
+              <p>
+                <Translate id="dashboard.directory.noMatchDesc">
+                  Try clearing your search query or switching to All nodes
+                </Translate>
+              </p>
             </>
           )}
         </div>
@@ -207,7 +249,11 @@ export default function NodeDirectory({ nodes, onSelectNode }: NodeDirectoryProp
                     <div className={styles.statusIndicator}>
                       <span 
                         className={node.isOnline ? styles.onlineIndicator : styles.offlineIndicator} 
-                        title={node.isOnline ? 'Online (heard < 24h)' : 'Offline / Inactive'}
+                        title={
+                          node.isOnline
+                            ? translate({ id: 'dashboard.node.onlineTitle', message: 'Online (heard < 24h)' })
+                            : translate({ id: 'dashboard.node.offlineTitle', message: 'Offline / Inactive' })
+                        }
                       />
                       <span className={styles.nodeShortName}>{node.shortName}</span>
                     </div>
@@ -236,10 +282,12 @@ export default function NodeDirectory({ nodes, onSelectNode }: NodeDirectoryProp
                 {/* Telemetry Metrics */}
                 <div className={styles.telemetryGrid}>
                   {/* Battery */}
-                  <div className={styles.telemetryItem} title="Battery Level">
+                  <div className={styles.telemetryItem} title={translate({ id: 'dashboard.node.batteryTitle', message: 'Battery Level' })}>
                     <div className={styles.telemetryLabel}>
                       <Battery size={13} />
-                      <span>Battery</span>
+                      <span>
+                        <Translate id="dashboard.node.battery">Battery</Translate>
+                      </span>
                     </div>
                     <div className={styles.telemetryValue} style={{ color: getBatteryColor(node.batteryLevel) }}>
                       {node.batteryLevel != null ? `${node.batteryLevel}%` : 'N/A'}
@@ -265,7 +313,11 @@ export default function NodeDirectory({ nodes, onSelectNode }: NodeDirectoryProp
                 <div className={styles.cardFooter} style={{ position: 'relative' }}>
                   <div className={styles.lastSeen} style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
                     <Clock size={12} />
-                    <span>Seen {getRelativeTime(node.lastHeard)}</span>
+                    <span>
+                      <Translate id="dashboard.node.seen" values={{ time: getRelativeTime(node.lastHeard) }}>
+                        {'Seen {time}'}
+                      </Translate>
+                    </span>
 
                     {/* by (1) badge with hover popover */}
                     {receivers && receivers.length > 0 && (

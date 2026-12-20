@@ -325,5 +325,185 @@
   "theme.tags.tagsPageTitle": {
     "message": "Теги",
     "description": "The title of the tag list page"
+  },
+  "dashboard.time.secondsAgo": {
+    "message": "{count} с назад"
+  },
+  "dashboard.time.minutesAgo": {
+    "message": "{count} мин назад"
+  },
+  "dashboard.time.hoursAgo": {
+    "message": "{count} ч назад"
+  },
+  "dashboard.time.daysAgo": {
+    "message": "{count} д назад"
+  },
+  "dashboard.banner.live": {
+    "message": "СЕТЬ ОНЛАЙН"
+  },
+  "dashboard.banner.onlineNodes": {
+    "message": "Узлы онлайн"
+  },
+  "dashboard.banner.routers": {
+    "message": "Роутеры"
+  },
+  "dashboard.banner.channelUtil": {
+    "message": "Загрузка канала"
+  },
+  "dashboard.banner.avgBattery": {
+    "message": "Ср. заряд"
+  },
+  "dashboard.banner.lastRx": {
+    "message": "Последний пакет {time}"
+  },
+  "dashboard.banner.refreshTitle": {
+    "message": "Обновить телеметрию"
+  },
+  "dashboard.banner.viewDashboard": {
+    "message": "Открыть дашборд"
+  },
+  "dashboard.hero.subtitle": {
+    "message": "Мониторинг сети Meshtastic в Армении"
+  },
+  "dashboard.hero.statusLive": {
+    "message": "MQTT/API"
+  },
+  "dashboard.hero.statusFeed": {
+    "message": "ПОТОК СООБЩЕСТВА"
+  },
+  "dashboard.hero.title": {
+    "message": "Дашборд Meshtastic Armenia"
+  },
+  "dashboard.hero.description": {
+    "message": "Телеметрия в реальном времени, список активных узлов и мониторинг ретрансляторов по всей Армении"
+  },
+  "dashboard.hero.refresh": {
+    "message": "Обновить"
+  },
+  "dashboard.stats.activeNodes": {
+    "message": "АКТИВНЫЕ УЗЛЫ"
+  },
+  "dashboard.stats.totalSuffix": {
+    "message": "/ {total} всего"
+  },
+  "dashboard.stats.heard24h": {
+    "message": "Слышны за последние 24 часа"
+  },
+  "dashboard.stats.routers": {
+    "message": "РОУТЕРЫ"
+  },
+  "dashboard.stats.routersRegions": {
+    "message": "Арагац, Севан, Дилижан, Ереван"
+  },
+  "dashboard.stats.spectrumLoad": {
+    "message": "НАГРУЗКА СПЕКТРА"
+  },
+  "dashboard.stats.avgBattery": {
+    "message": "СРЕДНИЙ ЗАРЯД"
+  },
+  "dashboard.stats.batteryHealthy": {
+    "message": "Нормальный уровень заряда"
+  },
+  "dashboard.directory.title": {
+    "message": "Список активных узлов"
+  },
+  "dashboard.directory.updatedAt": {
+    "message": "Обновлено в {time}"
+  },
+  "dashboard.directory.searchPlaceholder": {
+    "message": "Поиск по имени, ID, региону или устройству"
+  },
+  "dashboard.directory.filterAll": {
+    "message": "Все ({count})"
+  },
+  "dashboard.directory.filterOnline": {
+    "message": "Онлайн ({count})"
+  },
+  "dashboard.directory.filterRouters": {
+    "message": "Роутеры ({count})"
+  },
+  "dashboard.directory.filterClients": {
+    "message": "Клиенты ({count})"
+  },
+  "dashboard.directory.sortLastSeen": {
+    "message": "Сначала недавние"
+  },
+  "dashboard.directory.sortSnr": {
+    "message": "Лучший сигнал (SNR)"
+  },
+  "dashboard.directory.sortBattery": {
+    "message": "Высокий заряд"
+  },
+  "dashboard.directory.sortName": {
+    "message": "По имени"
+  },
+  "dashboard.directory.emptyTitle": {
+    "message": "Узлы пока не обнаружены"
+  },
+  "dashboard.directory.emptyDesc": {
+    "message": "Подключите устройство Meshtastic к {broker} (топик {topic}) или отправьте RF пакет чтобы зарегистрировать первый узел"
+  },
+  "dashboard.directory.noMatchTitle": {
+    "message": "Нет узлов по вашему фильтру"
+  },
+  "dashboard.directory.noMatchDesc": {
+    "message": "Очистите поиск или выберите Все узлы"
+  },
+  "dashboard.node.onlineTitle": {
+    "message": "Онлайн (слышен < 24ч)"
+  },
+  "dashboard.node.offlineTitle": {
+    "message": "Офлайн"
+  },
+  "dashboard.node.batteryTitle": {
+    "message": "Уровень заряда"
+  },
+  "dashboard.node.battery": {
+    "message": "Батарея"
+  },
+  "dashboard.node.signalTitle": {
+    "message": "Соотношение сигнал/шум и RSSI"
+  },
+  "dashboard.node.signal": {
+    "message": "Сигнал"
+  },
+  "dashboard.node.hopsTitle": {
+    "message": "Количество хопов (0 прямой)"
+  },
+  "dashboard.node.hops": {
+    "message": "Хопы"
+  },
+  "dashboard.node.hopsDirect": {
+    "message": "Прямой (0)"
+  },
+  "dashboard.node.hopsCount": {
+    "message": "{count} хоп."
+  },
+  "dashboard.node.hardwareTitle": {
+    "message": "Модель устройства"
+  },
+  "dashboard.node.hardware": {
+    "message": "Устройство"
+  },
+  "dashboard.node.seen": {
+    "message": "Был {time}"
+  },
+  "dashboard.node.gpsFixed": {
+    "message": "GPS"
+  },
+  "dashboard.map.title": {
+    "message": "Карта узлов"
+  },
+  "dashboard.map.nodesOnMap": {
+    "message": "{count} узлов на карте"
+  },
+  "dashboard.map.nodesAtPoint": {
+    "message": "{count} узлов в этой точке"
+  },
+  "dashboard.map.online": {
+    "message": "Онлайн"
+  },
+  "dashboard.map.offline": {
+    "message": "Офлайн"
   }
 }
