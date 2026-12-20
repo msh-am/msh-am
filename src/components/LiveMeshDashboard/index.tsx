@@ -7,6 +7,7 @@ import {
   BatteryCharging,
   RefreshCw,
   MapPin,
+  Mountain,
   ChevronDown,
   ChevronUp
 } from 'lucide-react';
